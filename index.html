@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYCN - Stay in sync</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-card">
+            <div class="logo">SYCN<span>.</span></div>
+            <p class="small-heading" id="auth-eyebrow">WELCOME BACK</p>
+            <h1 id="auth-title">Good to see you.</h1>
+            <p id="auth-subtitle">Sign in to pick up where you left off.</p>
+            <form id="auth-form">
+                <label id="name-label" for="auth-name" hidden>Your name</label>
+                <input id="auth-name" name="name" type="text" placeholder="Your name" hidden>
+                <label for="auth-email">Email address</label>
+                <input id="auth-email" name="email" type="email" placeholder="you@example.com" required>
+                <label for="auth-password">Password</label>
+                <input id="auth-password" name="password" type="password" placeholder="At least 6 characters" minlength="6" required>
+                <p id="auth-error" class="error-message"></p>
+                <button id="auth-submit" class="blue-button" type="submit">Sign in</button>
+            </form>
+            <p class="switch-text">
+                <span id="auth-switch-copy">New to SYCN?</span>
+                <button id="auth-switch" class="text-button" type="button">Create an account</button>
+            </p>
+            <p class="prototype-note">Prototype only — your account and data stay in this browser.</p>
+        </div>
+    </div>
+
+    <div id="app" class="app" hidden>
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo">SYCN<span>.</span></div>
+                <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                </button>
+            </div>
+            <p class="small-heading sidebar-menu-label">MENU</p>
+            <div class="navigation">
+                <button class="nav-link active" data-view="home" type="button" aria-label="Home" title="Home">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"></path><path d="M5 9v12h14V9M9 21v-7h6v7"></path></svg>
+                    <span class="nav-label">Home</span>
+                </button>
+                <button class="nav-link" data-view="schedule" type="button" aria-label="Schedule" title="Schedule">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"></path></svg>
+                    <span class="nav-label">Schedule</span>
+                </button>
+                <button class="nav-link" data-view="expenses" type="button" aria-label="Expenses" title="Expenses">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2z"></path><path d="M8 8h8M8 12h8M8 16h3"></path></svg>
+                    <span class="nav-label">Expenses</span>
+                </button>
+                <button class="nav-link" data-view="summary" type="button" aria-label="Summary" title="Summary">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"></path><path d="M8 16v-5h3v5M14 16V8h3v8M20 16V4"></path></svg>
+                    <span class="nav-label">Summary</span>
+                </button>
+            </div>
+            <div class="profile">
+                <div id="profile-avatar" class="avatar">S</div>
+                <div id="profile-name" class="profile-name">Your account</div>
+                <button id="profile-button" class="sign-out-button" type="button" aria-label="Sign out" title="Sign out">
+                    <svg class="sign-out-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"></path><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"></path></svg>
+                    <span class="sign-out-label">Sign out</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="top-bar">
+                <button id="mobile-menu" class="menu-button" type="button">Menu</button>
+                <p>Workspace / <span id="breadcrumb-current">Home</span></p>
+                <div id="today-label" class="today-label"></div>
+                <div id="topbar-avatar" class="avatar">S</div>
+            </div>
+
+            <div class="page-content">
+                <div id="view-home" class="view-section active">
+                    <div class="page-heading">
+                        <div>
+                            <p class="small-heading">YOUR SPACE</p>
+                            <h1 id="home-title">A fresh start.</h1>
+                            <p>Here is what is happening today.</p>
+                        </div>
+                        <button class="blue-button" data-action="add-expense" type="button">+ Add expense</button>
+                    </div>
+                    <div class="stats">
+                        <div class="card">
+                            <p>Spent this month</p>
+                            <h2 id="home-spent">₦0.00</h2>
+                            <p id="home-spent-foot">Your spending this month</p>
+                        </div>
+                        <div class="card">
+                            <p>Upcoming plans</p>
+                            <h2 id="home-plans">0</h2>
+                            <p>On your schedule</p>
+                        </div>
+                        <div class="card">
+                            <p>Reminders</p>
+                            <h2 id="home-reminders">0</h2>
+                            <p>Coming up in the next 7 days</p>
+                        </div>
+                    </div>
+                    <div class="two-columns">
+                        <div class="card">
+                            <div class="card-heading">
+                                <h2>Coming up</h2>
+                                <button class="text-button" data-go="schedule" type="button">See schedule</button>
+                            </div>
+                            <div id="home-schedule-list" class="list-container"></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-heading">
+                                <h2>Recent expenses</h2>
+                                <button class="text-button" data-go="expenses" type="button">See all</button>
+                            </div>
+                            <div id="home-expense-list" class="list-container"></div>
+                        </div>
+                    </div>
+                    <div class="tip">Tip: Small steps make it easier to stay on top of your plans and spending.</div>
+                </div>
+
+                <div id="view-schedule" class="view-section">
+                    <div class="page-heading">
+                        <div>
+                            <p class="small-heading">YOUR PLANS</p>
+                            <h1 id="schedule-title">Your schedule</h1>
+                            <p>Keep track of appointments and reminders.</p>
+                        </div>
+                        <button id="open-schedule-form" class="blue-button" type="button">+ Add a plan</button>
+                    </div>
+                    <form id="schedule-form" class="entry-form" hidden>
+                        <div class="form-heading">
+                            <h2>Add to your schedule</h2>
+                            <button class="close-form" type="button">Close</button>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field form-field-wide">
+                                <label for="schedule-title-input">Plan</label>
+                                <input id="schedule-title-input" name="title" type="text" placeholder="Example: Coffee with Mia" maxlength="80" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="schedule-date">Date and time</label>
+                                <input id="schedule-date" name="date" type="datetime-local" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="schedule-note">Note (optional)</label>
+                                <input id="schedule-note" name="note" type="text" placeholder="Add a note" maxlength="100">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <p>SYCN will show a reminder when it is time.</p>
+                            <button class="blue-button" type="submit">Save plan</button>
+                        </div>
+                    </form>
+                    <div class="card">
+                        <div class="card-heading">
+                            <h2>All plans</h2>
+                            <span id="schedule-count" class="count">0 plans</span>
+                        </div>
+                        <div id="schedule-list" class="list-container"></div>
+                    </div>
+                </div>
+
+                <div id="view-expenses" class="view-section">
+                    <div class="page-heading">
+                        <div>
+                            <p class="small-heading">YOUR MONEY</p>
+                            <h1 id="expenses-title">Your expenses</h1>
+                            <p>Record what you spend and see where your money goes.</p>
+                        </div>
+                        <button id="open-expense-form" class="blue-button" type="button">+ Add expense</button>
+                    </div>
+                    <form id="expense-form" class="entry-form" hidden>
+                        <div class="form-heading">
+                            <h2>Add an expense</h2>
+                            <button class="close-form" type="button">Close</button>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field form-field-wide">
+                                <label for="expense-title">What did you buy?</label>
+                                <input id="expense-title" name="title" type="text" placeholder="Example: Groceries" maxlength="80" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="expense-amount">Amount</label>
+                                <input id="expense-amount" name="amount" type="number" placeholder="0.00" min="0.01" step="0.01" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="expense-category">Category</label>
+                                <select id="expense-category" name="category">
+                                    <option>Food &amp; dining</option>
+                                    <option>Transport</option>
+                                    <option>Shopping</option>
+                                    <option>Bills</option>
+                                    <option>Health</option>
+                                    <option>Entertainment</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="expense-date">Date</label>
+                                <input id="expense-date" name="date" type="date" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <p>Your expense will be added to this month's summary.</p>
+                            <button class="blue-button" type="submit">Save expense</button>
+                        </div>
+                    </form>
+                    <form id="limit-form" class="limit-form card">
+                        <div>
+                            <h2>Monthly spending limit</h2>
+                            <p>Set a budget and SYCN will warn you when you reach 80%.</p>
+                        </div>
+                        <div class="limit-controls">
+                            <label class="sr-only" for="monthly-limit">Monthly limit</label>
+                            <input id="monthly-limit" name="limit" type="number" min="0.01" step="0.01" placeholder="Enter monthly limit" required>
+                            <button class="blue-button" type="submit">Save limit</button>
+                        </div>
+                        <div class="budget-meter" aria-hidden="true">
+                            <div id="budget-progress" class="budget-progress"></div>
+                        </div>
+                        <p id="budget-status" class="budget-status" role="status" aria-live="polite"></p>
+                    </form>
+                    <div class="stats two-stats">
+                        <div class="card">
+                            <p>Spent this month</p>
+                            <h2 id="expense-month-total">₦0.00</h2>
+                            <p>Total expenses this month</p>
+                        </div>
+                        <div class="card">
+                            <p>Expenses this month</p>
+                            <h2 id="expense-month-count">0</h2>
+                            <p>Number of expenses recorded</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-heading">
+                            <h2>All expenses</h2>
+                            <span id="expense-count" class="count">0 entries</span>
+                        </div>
+                        <div id="expense-list" class="list-container"></div>
+                    </div>
+                </div>
+
+                <div id="view-summary" class="view-section">
+                    <div class="page-heading">
+                        <div>
+                            <p class="small-heading">YOUR MONTH AT A GLANCE</p>
+                            <h1 id="summary-title">Your summary</h1>
+                            <p>A quick look at your expenses and plans.</p>
+                        </div>
+                    </div>
+                    <div class="stats">
+                        <div class="card">
+                            <p>Spent this month</p>
+                            <h2 id="summary-total">₦0.00</h2>
+                            <p id="summary-period">This month so far</p>
+                        </div>
+                        <div class="card">
+                            <p>Average per expense</p>
+                            <h2 id="summary-average">₦0.00</h2>
+                            <p>For this month</p>
+                        </div>
+                        <div class="card">
+                            <p>Plans completed</p>
+                            <h2 id="summary-completed">0</h2>
+                            <p>Good job showing up</p>
+                        </div>
+                    </div>
+                    <div class="two-columns summary-charts">
+                        <div class="card">
+                            <h2>Expenses by category</h2>
+                            <div class="chart-layout">
+                                <div id="category-chart" class="pie-chart" role="img" aria-label="No expenses recorded this month"></div>
+                                <div id="category-breakdown" class="chart-legend"></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h2>Schedule progress</h2>
+                            <div class="chart-layout">
+                                <div id="schedule-chart" class="pie-chart" role="img" aria-label="No plans recorded"></div>
+                                <div id="schedule-breakdown" class="chart-legend"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-heading">
+                            <h2>Next plans</h2>
+                            <button class="text-button" data-go="schedule" type="button">Schedule</button>
+                        </div>
+                        <div id="summary-schedule-list" class="list-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    </div>
+</body>
+</html>
